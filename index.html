@@ -1,0 +1,6245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fabify 3D</title>
+  
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6f8;
+        }
+
+        /* ================= HEADER ================= */
+
+        .header {
+            width: 100%;
+            height: 70px;
+            background: #fff;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 50px;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+
+            position: relative;
+            z-index: 1000;
+        }
+
+        /* LOGO */
+
+        .logo {
+            width: 180px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            text-decoration: none;
+            color: #071f38;
+
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .logo img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        /* NAVIGATION */
+
+        .nav {
+            flex: 1;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            gap: 35px;
+        }
+
+        .nav a {
+            text-decoration: none;
+
+            color: #071f38;
+
+            font-size: 15px;
+            font-weight: 500;
+
+            position: relative;
+
+            transition: 0.3s;
+        }
+
+        .nav a:hover {
+            color: #078bb5;
+        }
+
+        .nav a::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            bottom: -8px;
+
+            width: 0;
+            height: 2px;
+
+            background: #078bb5;
+
+            transition: 0.3s;
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        /* RIGHT BUTTON */
+
+        .header-left {
+            width: 180px;
+
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .quote-btn {
+            background: #078bb5;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 10px 18px;
+
+            border-radius: 6px;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .quote-btn:hover {
+            background: #056f92;
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 5px 15px rgba(7,139,181,0.3);
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            width: 100%;
+            height: 430px;
+
+            position: relative;
+
+            background-image:
+                linear-gradient(
+                    rgba(2, 28, 47, 0.78),
+                    rgba(2, 45, 60, 0.78)
+                ),
+                url("hero.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            width: 50%;
+            padding-left: 50px;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .hero-content p {
+            font-size: 17px;
+            line-height: 1.8;
+
+            max-width: 550px;
+
+            margin-bottom: 25px;
+        }
+
+        .upload-btn {
+            display: inline-block;
+
+            background: #078bb5;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 13px 22px;
+
+            border-radius: 6px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .upload-btn:hover {
+            background: #056f92;
+
+            transform: translateY(-3px);
+        }
+
+        .hero-info {
+            margin-top: 15px;
+
+            color: #a8d9e9;
+
+            font-size: 14px;
+        }
+        
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #111;
+}
+
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+.mobile-menu {
+    display: none;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .header {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 20px;
+    }
+
+    /* اخفاء القائمة الأساسية */
+    .nav {
+        display: none;
+    }
+
+    /* إظهار زر القائمة */
+    .menu-btn {
+        display: block;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1001;
+    }
+
+    /* زر Get a Quote */
+    .header-left {
+        display: none;
+    }
+
+    /* القائمة */
+    .mobile-menu {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        padding: 20px;
+        gap: 15px;
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+
+        transition: 0.3s ease;
+
+        z-index: 1000;
+
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    /* عند الضغط */
+    .mobile-menu.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .mobile-menu a {
+        text-decoration: none;
+        color: #111;
+        font-size: 17px;
+        font-weight: 600;
+        padding: 12px 15px;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .mobile-menu a:hover {
+        background: #f1f1f1;
+        color: #007bff;
+    }
+
+    .mobile-menu .mobile-quote {
+        background: #007bff;
+        color: white;
+        text-align: center;
+    }
+
+}
+
+
+/* DESKTOP */
+
+@media (min-width: 769px) {
+
+    .mobile-menu {
+        display: none !important;
+    }
+
+}
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 900px) {
+
+            .header {
+                padding: 0 20px;
+            }
+
+            .nav {
+                gap: 18px;
+            }
+
+            .nav a {
+                font-size: 13px;
+            }
+
+            .logo {
+                width: 130px;
+            }
+
+            .header-left {
+                width: 130px;
+            }
+
+            .quote-btn {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .header {
+                height: auto;
+                min-height: 70px;
+
+                flex-wrap: wrap;
+
+                padding: 12px 15px;
+            }
+
+            .logo {
+                width: auto;
+            }
+
+            .nav {
+                order: 3;
+
+                width: 100%;
+
+                overflow-x: auto;
+
+                justify-content: center;
+
+                padding: 10px 0;
+
+                gap: 22px;
+            }
+
+            .header-left {
+                width: auto;
+                margin-left: auto;
+            }
+
+            .hero {
+                height: 500px;
+            }
+
+            .hero-content {
+                width: 100%;
+                padding: 30px;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+        }
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    background: #078bb5;
+    color: #fff;
+    width: 100%;
+}
+
+/* Main Footer Container */
+
+.footer-container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 60px 60px;
+  background: #078bb5;
+    display: flex;
+    align-items: flex-start;
+    gap: 80px;
+}
+
+/* ==============================
+   LOGO
+============================== */
+
+.footer-logo {
+    width: 35%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.footer-logo img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+
+    border-radius: 10px;
+
+    transition: .4s ease;
+}
+
+.footer-logo img:hover {
+    transform: scale(1.05);
+}
+
+/* ==============================
+   COMPANY INFORMATION
+============================== */
+
+.footer-info {
+    width: 65%;
+}
+
+.footer-info h2 {
+    font-size: 24px;
+    margin-bottom: 18px;
+
+    color: #fff;
+
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.footer-info h2::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 50px;
+    height: 3px;
+
+    background: #036576;
+
+    border-radius: 10px;
+}
+
+.footer-info p {
+    max-width: 700px;
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    color: #eaf8fc;
+
+    margin-bottom: 25px;
+}
+
+/* ==============================
+   CONTACT
+============================== */
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-bottom: 22px;
+}
+
+.footer-contact a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #fff;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition: .3s;
+}
+
+.footer-contact a:hover {
+    color: #071f38;
+    transform: translateX(5px);
+}
+
+.footer-contact i {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255,255,255,.18);
+
+    color: #fff;
+
+    border-radius: 50%;
+
+    font-size: 14px;
+}
+
+/* ==============================
+   SOCIAL MEDIA
+============================== */
+
+.footer-social {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    text-decoration: none;
+
+    color: #fff;
+
+    background: rgba(255,255,255,.15);
+
+    transition: .35s;
+}
+
+.footer-social a:hover {
+    transform: translateY(-5px);
+}
+
+.footer-social .whatsapp:hover {
+    background: #25D366;
+}
+
+.footer-social .facebook:hover {
+    background: #1877F2;
+}
+
+.footer-social .instagram:hover {
+    background: #E4405F;
+}
+
+/* ==============================
+   FOOTER BOTTOM
+============================== */
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.25);
+
+    text-align: center;
+
+    padding: 18px 20px;
+
+    background: #067a9f;
+}
+
+.footer-bottom p {
+    margin: 0;
+
+    color: #fff;
+
+    font-size: 13px;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 800px) {
+
+    .footer-container {
+        padding: 45px 30px;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 35px;
+
+        text-align: center;
+    }
+
+    .footer-logo {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .footer-logo img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .footer-info {
+        width: 100%;
+    }
+
+    .footer-info h2::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .footer-info p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .footer-contact {
+        align-items: center;
+    }
+
+    .footer-contact a:hover {
+        transform: translateY(-2px);
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .footer-container {
+        padding: 35px 20px;
+    }
+
+    .footer-info h2 {
+        font-size: 21px;
+    }
+
+    .footer-info p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .footer-contact a {
+        font-size: 13px;
+    }
+
+    .footer-bottom p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+}
+
+        /* =========================
+           SECTION
+        ========================= */
+
+        .section {
+
+            max-width: 1250px;
+
+            margin: 100px auto;
+
+            padding: 0 25px;
+
+        }
+
+
+        .section-header {
+
+            display: flex;
+
+            align-items: end;
+
+            justify-content: space-between;
+
+            margin-bottom: 35px;
+
+            gap: 20px;
+
+        }
+
+
+        .section-number {
+
+            color: #2563eb;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: 3px;
+
+        }
+
+
+        .section-title {
+
+            font-size: 40px;
+
+            margin: 8px 0;
+
+        }
+
+
+        .section-description {
+
+            color: #667085;
+
+            max-width: 650px;
+
+            line-height: 1.7;
+
+        }
+
+
+        /* =========================
+           GALLERY
+        ========================= */
+
+        .gallery {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 18px;
+
+        }
+
+
+        .project-card {
+
+            background: white;
+
+            border-radius: 16px;
+
+            overflow: hidden;
+
+            border: 1px solid #eaecf0;
+
+            cursor: pointer;
+
+            transition: .35s;
+
+            box-shadow:
+                0 8px 25px rgba(16,24,40,.05);
+
+        }
+
+
+        .project-card:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 20px 45px rgba(16,24,40,.12);
+
+        }
+
+
+        .project-image {
+
+            width: 100%;
+
+            height: 190px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background: #e5e7eb;
+
+        }
+
+
+        .project-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: .5s;
+
+        }
+
+
+        .project-card:hover
+        .project-image img {
+
+            transform: scale(1.08);
+
+        }
+
+
+        .image-overlay {
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    to top,
+                    rgba(0,0,0,.55),
+                    transparent
+                );
+
+            opacity: 0;
+
+            transition: .3s;
+
+        }
+
+
+        .project-card:hover
+        .image-overlay {
+
+            opacity: 1;
+
+        }
+
+
+        .view-text {
+
+            position: absolute;
+
+            left: 50%;
+
+            top: 50%;
+
+            transform:
+                translate(-50%,-50%);
+
+            background: white;
+
+            color: #111827;
+
+            padding: 9px 16px;
+
+            border-radius: 25px;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            opacity: 0;
+
+            transition: .3s;
+
+        }
+
+
+        .project-card:hover
+        .view-text {
+
+            opacity: 1;
+
+        }
+
+
+        .project-info {
+
+            padding: 15px;
+
+        }
+
+
+        .project-info h3 {
+
+            font-size: 15px;
+
+            margin-bottom: 5px;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+        }
+
+
+        .project-info span {
+
+            color: #667085;
+
+            font-size: 11px;
+
+        }
+
+
+
+        /* =========================
+           MODAL
+        ========================= */
+
+        .modal {
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(2,6,23,.82);
+
+            backdrop-filter:
+                blur(8px);
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+            z-index: 1000;
+
+        }
+
+
+        .modal.active {
+
+            display: flex;
+
+        }
+
+
+        .modal-box {
+
+            width: 100%;
+
+            max-width: 950px;
+
+            max-height: 90vh;
+
+            overflow: auto;
+
+            background: white;
+
+            border-radius: 25px;
+
+            position: relative;
+
+            display: grid;
+
+            grid-template-columns:
+                1.1fr 1fr;
+
+            overflow: hidden;
+
+            animation:
+                modalOpen .35s ease;
+
+        }
+
+
+        @keyframes modalOpen {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(30px)
+                    scale(.96);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+
+            }
+
+        }
+
+
+        .modal-image {
+
+            min-height: 500px;
+
+            background: #e5e7eb;
+
+        }
+
+
+        .modal-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+        }
+
+
+        .modal-details {
+
+            padding: 55px 45px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+        }
+
+
+        .details-label {
+
+            color: #2563eb;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: 3px;
+
+        }
+
+
+        .modal-details h2 {
+
+            font-size: 35px;
+
+            margin: 15px 0;
+
+        }
+
+
+        .modal-description {
+
+            color: #667085;
+
+            line-height: 1.8;
+
+            font-size: 15px;
+
+        }
+
+
+        .price {
+
+            margin: 25px 0;
+
+            font-size: 28px;
+
+            font-weight: 800;
+
+        }
+
+
+        .price span {
+
+            font-size: 13px;
+
+            color: #667085;
+
+            font-weight: 400;
+
+        }
+
+
+        .book-button {
+
+            width: 100%;
+
+            border: none;
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: .3s;
+
+        }
+
+
+        .book-button:hover {
+
+            background: #1d4ed8;
+
+            transform: translateY(-2px);
+
+        }
+
+
+        .close {
+
+            position: absolute;
+
+            right: 15px;
+
+            top: 15px;
+
+            width: 40px;
+
+            height: 40px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: white;
+
+            font-size: 25px;
+
+            cursor: pointer;
+
+            z-index: 5;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,.15);
+
+        }
+
+
+
+        /* =========================
+           BOOKING
+        ========================= */
+
+        .booking-box {
+
+            background: white;
+
+            width: 100%;
+
+            max-width: 480px;
+
+            border-radius: 25px;
+
+            padding: 40px;
+
+            position: relative;
+
+        }
+
+
+        .booking-box h2 {
+
+            font-size: 30px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .booking-box p {
+
+            color: #667085;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .booking-form {
+
+            display: grid;
+
+            gap: 14px;
+
+        }
+
+
+        .booking-form input,
+        .booking-form textarea {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border-radius: 10px;
+
+            border: 1px solid #d0d5dd;
+
+            outline: none;
+
+            font-family: inherit;
+
+        }
+
+
+        .booking-form input:focus,
+        .booking-form textarea:focus {
+
+            border-color: #2563eb;
+
+        }
+
+
+        .booking-form textarea {
+
+            height: 120px;
+
+            resize: none;
+
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            background: #020617;
+
+            color: white;
+
+            padding: 50px 25px;
+
+            text-align: center;
+
+        }
+
+
+        footer p {
+
+            color: #94a3b8;
+
+            margin-top: 10px;
+
+        }
+
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media(max-width: 1100px) {
+
+            .gallery {
+
+                grid-template-columns:
+                    repeat(4, 1fr);
+
+            }
+
+        }
+
+
+        @media(max-width: 850px) {
+
+            .gallery {
+
+                grid-template-columns:
+                    repeat(3, 1fr);
+
+            }
+
+
+            .modal-box {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .modal-image {
+
+                min-height: 320px;
+
+            }
+
+
+            .modal-details {
+
+                padding: 30px;
+
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .gallery {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+                gap: 12px;
+
+            }
+
+
+            .project-image {
+
+                height: 160px;
+
+            }
+
+
+            .hero-content {
+
+                margin-top: 60px;
+
+            }
+
+
+            .section-title {
+
+                font-size: 30px;
+
+            }
+
+
+            .section-header {
+
+                display: block;
+
+            }
+
+        }
+
+
+        @media(max-width: 400px) {
+
+            .gallery {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .project-image {
+
+                height: 220px;
+
+            }
+
+        }
+
+
+        .projects-intro {
+
+    width: 100%;
+
+    padding: 100px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8fafc,
+            #eef4ff,
+            #ffffff
+        );
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+.projects-intro::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 280px;
+
+    height: 280px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(37, 99, 235, 0.08);
+
+    top: -100px;
+
+    left: -100px;
+
+}
+
+
+.projects-intro::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+
+    height: 220px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(14, 165, 233, 0.08);
+
+    bottom: -80px;
+
+    right: -70px;
+
+}
+
+
+.intro-content {
+
+    max-width: 850px;
+
+    margin: auto;
+
+    text-align: center;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.intro-label {
+
+    display: inline-block;
+
+    color: #2563eb;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.intro-content h2 {
+
+    margin: 0;
+
+    font-size: 46px;
+
+    line-height: 1.2;
+
+    font-weight: 800;
+
+    color: #111827;
+
+}
+
+
+.intro-content h2 span {
+
+    color: #2563eb;
+
+}
+
+
+.intro-line {
+
+    width: 70px;
+
+    height: 4px;
+
+    margin: 25px auto;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #06b6d4
+        );
+
+    transition: 0.4s ease;
+
+}
+
+
+.projects-intro:hover .intro-line {
+
+    width: 110px;
+
+}
+
+
+.intro-content p {
+
+    max-width: 760px;
+
+    margin: 0 auto 15px;
+
+    color: #64748b;
+
+    font-size: 17px;
+
+    line-height: 1.9;
+
+}
+
+
+@media (max-width: 768px) {
+
+    .projects-intro {
+
+        padding: 70px 20px;
+
+    }
+
+
+    .intro-content h2 {
+
+        font-size: 34px;
+
+    }
+
+
+    .intro-content p {
+
+        font-size: 15px;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .intro-content h2 {
+
+        font-size: 28px;
+
+    }
+
+
+    .intro-label {
+
+        font-size: 11px;
+
+        letter-spacing: 2px;
+
+    }
+
+}
+
+
+/* =========================================
+   COMPANY CONTACT SECTION
+========================================= */
+
+.company-contact {
+
+    width: 100%;
+
+    padding: 100px 7%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8fafc 0%,
+            #eef5ff 50%,
+            #ffffff 100%
+        );
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.contact-container {
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 1.4fr 0.8fr;
+
+    gap: 80px;
+
+    align-items: center;
+
+}
+
+
+/* =========================================
+   LEFT SIDE
+========================================= */
+
+.about-side {
+
+    position: relative;
+
+    padding: 30px;
+
+    overflow: hidden;
+
+}
+
+
+.about-label {
+
+    display: inline-block;
+
+    color: #2563eb;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.about-side h2 {
+
+    font-size: 48px;
+
+    line-height: 1.2;
+
+    margin: 0;
+
+    color: #111827;
+
+    font-weight: 800;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.about-side h2 span {
+
+    display: block;
+
+    color: #2563eb;
+
+}
+
+
+.about-line {
+
+    width: 75px;
+
+    height: 4px;
+
+    margin: 25px 0;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #06b6d4
+        );
+
+    animation: lineMove 3s ease-in-out infinite;
+
+}
+
+
+.about-side p {
+
+    max-width: 700px;
+
+    color: #64748b;
+
+    font-size: 16px;
+
+    line-height: 1.9;
+
+    margin-bottom: 18px;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+/* =========================================
+   ANIMATED SHAPES
+========================================= */
+
+.about-shape {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+}
+
+
+.shape-one {
+
+    width: 180px;
+
+    height: 180px;
+
+    border: 25px solid rgba(37, 99, 235, 0.06);
+
+    right: -80px;
+
+    top: 20px;
+
+    animation:
+        floatingOne 5s ease-in-out infinite;
+
+}
+
+
+.shape-two {
+
+    width: 100px;
+
+    height: 100px;
+
+    background:
+        rgba(6, 182, 212, 0.07);
+
+    right: 100px;
+
+    bottom: -50px;
+
+    animation:
+        floatingTwo 4s ease-in-out infinite;
+
+}
+
+
+/* =========================================
+   RIGHT SIDE
+========================================= */
+
+.contact-side {
+
+    background: #ffffff;
+
+    padding: 45px 40px;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 20px 50px
+        rgba(15, 23, 42, 0.10);
+
+    border: 1px solid #e7edf5;
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+/* Top Line */
+
+.contact-side::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 5px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #06b6d4
+        );
+
+}
+
+
+/* =========================================
+   CONTACT TITLE
+========================================= */
+
+.contact-label {
+
+    color: #2563eb;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+
+.contact-side h2 {
+
+    margin: 10px 0 0;
+
+    font-size: 38px;
+
+    color: #111827;
+
+    font-weight: 800;
+
+}
+
+
+.contact-line {
+
+    width: 55px;
+
+    height: 4px;
+
+    border-radius: 10px;
+
+    margin: 15px 0 30px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #06b6d4
+        );
+
+}
+
+
+/* =========================================
+   CONTACT INFORMATION
+========================================= */
+
+.contact-info {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 15px;
+
+    margin-bottom: 15px;
+
+    background: #f8fafc;
+
+    border-radius: 15px;
+
+    transition: 0.35s ease;
+
+}
+
+
+.contact-info:hover {
+
+    transform:
+        translateX(-6px);
+
+    background: #eff6ff;
+
+    box-shadow:
+        0 8px 20px
+        rgba(37, 99, 235, 0.08);
+
+}
+
+
+.contact-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: #dbeafe;
+
+    color: #2563eb;
+
+    font-size: 18px;
+
+}
+
+
+.contact-info small {
+
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+
+    margin-bottom: 4px;
+
+}
+
+
+.contact-info p {
+
+    margin: 0;
+
+    color: #334155;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   SOCIAL
+========================================= */
+
+.social-title {
+
+    margin-top: 25px;
+
+    margin-bottom: 15px;
+
+    color: #475569;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+}
+
+
+.social-icons {
+
+    display: flex;
+
+    gap: 12px;
+
+}
+
+
+.social-icons a {
+
+    width: 46px;
+
+    height: 46px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #ffffff;
+
+    font-size: 19px;
+
+    text-decoration: none;
+
+    transition: 0.35s ease;
+
+}
+
+
+.social-icons a:hover {
+
+    transform:
+        translateY(-7px)
+        rotate(5deg);
+
+    box-shadow:
+        0 12px 25px
+        rgba(0, 0, 0, 0.18);
+
+}
+
+
+.whatsapp {
+
+    background: #25D366;
+
+}
+
+
+.facebook {
+
+    background: #1877F2;
+
+}
+
+
+.instagram {
+
+    background:
+        linear-gradient(
+            45deg,
+            #feda75,
+            #d62976,
+            #4f5bd5
+        );
+
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes lineMove {
+
+    0%,
+    100% {
+
+        width: 75px;
+
+    }
+
+    50% {
+
+        width: 120px;
+
+    }
+
+}
+
+
+@keyframes floatingOne {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-20px)
+            rotate(15deg);
+
+    }
+
+}
+
+
+@keyframes floatingTwo {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(20px);
+
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .contact-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+
+    }
+
+
+    .about-side {
+
+        text-align: center;
+
+    }
+
+
+    .about-side h2 {
+
+        font-size: 40px;
+
+    }
+
+
+    .about-line {
+
+        margin: 25px auto;
+
+    }
+
+
+    .about-side p {
+
+        margin-left: auto;
+
+        margin-right: auto;
+
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .company-contact {
+
+        padding: 70px 20px;
+
+    }
+
+
+    .about-side {
+
+        padding: 10px;
+
+    }
+
+
+    .about-side h2 {
+
+        font-size: 32px;
+
+    }
+
+
+    .contact-side {
+
+        padding: 35px 22px;
+
+    }
+
+
+    .contact-side h2 {
+
+        font-size: 32px;
+
+    }
+
+}
+
+.add-product-container {
+    display: flex;
+    justify-content: center;
+    margin: 35px 0;
+}
+
+.add-product-btn {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 12px;
+
+    background: #2563eb;
+    color: #fff;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.add-product-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+}
+
+/* =====================================
+   ADMIN MODAL
+===================================== */
+
+.admin-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(2, 6, 23, 0.80);
+
+    backdrop-filter:
+        blur(8px);
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    z-index: 99999;
+}
+
+
+.admin-modal.active {
+
+    display: flex;
+
+}
+
+
+/* =====================================
+   ADMIN BOX
+===================================== */
+
+.admin-login-box,
+.admin-panel-box {
+
+    width: 100%;
+
+    max-width: 500px;
+
+    background: white;
+
+    border-radius: 22px;
+
+    padding: 40px;
+
+    position: relative;
+
+    box-shadow:
+        0 25px 70px
+        rgba(0,0,0,.30);
+
+    animation:
+        modalOpen .3s ease;
+
+}
+
+
+/* =====================================
+   CLOSE
+===================================== */
+
+.close-admin {
+
+    position: absolute;
+
+    right: 18px;
+
+    top: 15px;
+
+    width: 38px;
+
+    height: 38px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #f1f5f9;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+}
+
+
+/* =====================================
+   INPUTS
+===================================== */
+
+.admin-login-box input,
+.admin-panel-box input,
+.admin-panel-box textarea {
+
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 8px;
+
+    margin-bottom: 18px;
+
+    border: 1px solid #d0d5dd;
+
+    border-radius: 10px;
+
+    outline: none;
+
+    font-family: inherit;
+
+}
+
+
+.admin-panel-box textarea {
+
+    height: 120px;
+
+    resize: vertical;
+
+}
+
+
+.admin-login-box input:focus,
+.admin-panel-box input:focus,
+.admin-panel-box textarea:focus {
+
+    border-color: #2563eb;
+
+}
+
+
+/* =====================================
+   LABEL
+===================================== */
+
+.admin-panel-box label {
+
+    display: block;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    color: #111827;
+
+}
+
+
+/* =====================================
+   BUTTON
+===================================== */
+
+.login-btn,
+.save-product-btn {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+
+.login-btn:hover,
+.save-product-btn:hover {
+
+    background: #1d4ed8;
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+/* =====================================
+   IMAGE PREVIEW
+===================================== */
+
+.admin-preview {
+
+    width: 100%;
+
+    height: 220px;
+
+    object-fit: cover;
+
+    border-radius: 12px;
+
+    margin: 10px 0 20px;
+
+    border: 1px solid #e5e7eb;
+
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media(max-width:600px) {
+
+    .admin-login-box,
+    .admin-panel-box {
+
+        padding: 30px 20px;
+
+    }
+
+}
+
+
+
+/* =====================================
+   GALLERY
+===================================== */
+
+.gallery {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 30px;
+
+}
+
+
+/* =====================================
+   GALLERY CARD
+===================================== */
+
+.gallery-card {
+
+    background: #ffffff;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.08);
+
+    transition: 0.4s ease;
+
+}
+
+
+.gallery-card:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,0.15);
+
+}
+
+
+.gallery-card-image {
+
+    width: 100%;
+
+    height: 250px;
+
+    object-fit: cover;
+
+    display: block;
+
+}
+
+
+.gallery-card-info {
+
+    padding: 20px;
+
+}
+
+
+.gallery-card-info h3 {
+
+    font-size: 20px;
+
+    margin-bottom: 8px;
+
+    color: #111827;
+
+}
+
+
+.gallery-card-info span {
+
+    font-size: 13px;
+
+    color: #777;
+
+}
+
+
+/* =====================================
+   DETAILS MODAL
+===================================== */
+
+.details-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background:
+        rgba(0,0,0,0.75);
+
+    backdrop-filter: blur(8px);
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    z-index: 9999;
+
+    padding: 20px;
+
+}
+
+
+.details-modal.active {
+
+    display: flex;
+
+}
+
+
+/* =====================================
+   DETAILS BOX
+===================================== */
+
+.details-box {
+
+    width: 100%;
+
+    max-width: 1000px;
+
+    background: #ffffff;
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    position: relative;
+
+    animation:
+        detailsShow 0.4s ease;
+
+}
+
+
+@keyframes detailsShow {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(40px)
+            scale(0.95);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+/* =====================================
+   CLOSE BUTTON
+===================================== */
+
+.close-details {
+
+    position: absolute;
+
+    top: 15px;
+
+    right: 15px;
+
+    width: 45px;
+
+    height: 45px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: rgba(0,0,0,0.65);
+
+    color: white;
+
+    font-size: 30px;
+
+    cursor: pointer;
+
+    z-index: 5;
+
+    transition: 0.3s;
+
+}
+
+
+.close-details:hover {
+
+    background: #111827;
+
+    transform: rotate(90deg);
+
+}
+
+
+/* =====================================
+   DETAILS CONTENT
+===================================== */
+
+.details-content {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    min-height: 500px;
+
+}
+
+
+/* =====================================
+   DETAILS IMAGE
+===================================== */
+
+.details-image-container {
+
+    width: 100%;
+
+    height: 100%;
+
+    min-height: 500px;
+
+    overflow: hidden;
+
+}
+
+
+.details-image-container img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+}
+
+
+/* =====================================
+   DETAILS INFO
+===================================== */
+
+.details-info {
+
+    padding: 55px 45px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+}
+
+
+.details-category {
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: #2563eb;
+
+    margin-bottom: 15px;
+
+}
+
+
+.details-info h2 {
+
+    font-size: 38px;
+
+    line-height: 1.2;
+
+    color: #111827;
+
+    margin-bottom: 20px;
+
+}
+
+
+.details-info p {
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: #6b7280;
+
+    margin-bottom: 25px;
+
+}
+
+
+.details-price {
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+    color: #111827;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* =====================================
+   BOOKING BUTTON
+===================================== */
+
+.booking-btn {
+
+    width: 100%;
+
+    padding: 16px 25px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        );
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+
+.booking-btn:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 25px rgba(37,99,235,0.3);
+
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 768px) {
+
+    .gallery {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .details-box {
+
+        max-height: 90vh;
+
+        overflow-y: auto;
+
+    }
+
+
+    .details-content {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .details-image-container {
+
+        min-height: 280px;
+
+        height: 280px;
+
+    }
+
+
+    .details-info {
+
+        padding: 30px 25px;
+
+    }
+
+
+    .details-info h2 {
+
+        font-size: 28px;
+
+    }
+
+}
+
+
+
+/* =========================================
+   OUR WORK INTRO
+========================================= */
+
+.our-work-intro {
+
+    width: 100%;
+
+    padding: 120px 7%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8fafc,
+            #eef2ff
+        );
+
+    overflow: hidden;
+
+}
+
+
+.our-work-container {
+
+    max-width: 1250px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    align-items: center;
+
+    gap: 90px;
+
+}
+
+
+/* =========================================
+   LEFT CONTENT
+========================================= */
+
+.our-work-text {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.our-work-number {
+
+    display: inline-block;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    color: #2563eb;
+
+    margin-bottom: 20px;
+
+}
+
+
+.our-work-text h2 {
+
+    font-size: clamp(40px, 5vw, 68px);
+
+    line-height: 1.05;
+
+    font-weight: 800;
+
+    color: #111827;
+
+    margin-bottom: 30px;
+
+}
+
+
+.our-work-text h2 span {
+
+    color: #2563eb;
+
+}
+
+
+.our-work-text p {
+
+    max-width: 600px;
+
+    font-size: 17px;
+
+    line-height: 1.9;
+
+    color: #64748b;
+
+    margin-bottom: 35px;
+
+}
+
+
+/* =========================================
+   TAGS
+========================================= */
+
+.our-work-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+}
+
+
+.our-work-tags span {
+
+    padding: 11px 18px;
+
+    border-radius: 50px;
+
+    background: rgba(255,255,255,0.8);
+
+    border: 1px solid rgba(37,99,235,0.12);
+
+    color: #334155;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: 0.3s ease;
+
+}
+
+
+.our-work-tags span:hover {
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    transform: translateY(-3px);
+
+}
+
+
+/* =========================================
+   RIGHT VISUAL
+========================================= */
+
+.our-work-visual {
+
+    min-height: 520px;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+/* =========================================
+   GLOW
+========================================= */
+
+.visual-glow {
+
+    position: absolute;
+
+    width: 330px;
+
+    height: 330px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(37,99,235,0.25),
+            transparent 70%
+        );
+
+    filter: blur(15px);
+
+}
+
+
+/* =========================================
+   CIRCLES
+========================================= */
+
+.visual-circle {
+
+    position: absolute;
+
+    border: 1px solid
+        rgba(37,99,235,0.18);
+
+    border-radius: 50%;
+
+}
+
+
+.circle-one {
+
+    width: 440px;
+
+    height: 440px;
+
+    animation:
+        rotateCircle 18s linear infinite;
+
+}
+
+
+.circle-two {
+
+    width: 340px;
+
+    height: 340px;
+
+    animation:
+        rotateCircle 12s linear infinite reverse;
+
+}
+
+
+@keyframes rotateCircle {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* =========================================
+   MAIN CARD
+========================================= */
+
+.visual-card {
+
+    position: relative;
+
+    z-index: 3;
+
+    width: 390px;
+
+    padding: 18px;
+
+    border-radius: 28px;
+
+    background:
+        rgba(255,255,255,0.85);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.9);
+
+    box-shadow:
+        0 30px 70px
+        rgba(15,23,42,0.16);
+
+    backdrop-filter: blur(15px);
+
+    transform:
+        rotate(3deg);
+
+    transition: 0.5s ease;
+
+}
+
+
+.visual-card:hover {
+
+    transform:
+        rotate(0deg)
+        translateY(-10px);
+
+    box-shadow:
+        0 40px 90px
+        rgba(15,23,42,0.22);
+
+}
+
+
+/* =========================================
+   CARD TOP
+========================================= */
+
+.visual-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 8px 5px 15px;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    font-weight: 700;
+
+    color: #64748b;
+
+}
+
+
+/* =========================================
+   IMAGE
+========================================= */
+
+.visual-image {
+
+    width: 100%;
+
+    height: 300px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: #e2e8f0;
+
+}
+
+
+.visual-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: 0.7s ease;
+
+}
+
+
+.visual-card:hover
+.visual-image img {
+
+    transform: scale(1.08);
+
+}
+
+
+/* =========================================
+   CARD BOTTOM
+========================================= */
+
+.visual-bottom {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-end;
+
+    padding: 20px 5px 5px;
+
+}
+
+
+.visual-bottom small {
+
+    display: block;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: #2563eb;
+
+    margin-bottom: 7px;
+
+}
+
+
+.visual-bottom strong {
+
+    font-size: 19px;
+
+    line-height: 1.2;
+
+    color: #111827;
+
+}
+
+
+.visual-arrow {
+
+    width: 45px;
+
+    height: 45px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #111827;
+
+    color: #ffffff;
+
+    font-size: 22px;
+
+}
+
+
+/* =========================================
+   FLOATING 3D
+========================================= */
+
+.floating-number {
+
+    position: absolute;
+
+    right: 15px;
+
+    top: 55px;
+
+    z-index: 4;
+
+    width: 75px;
+
+    height: 75px;
+
+    border-radius: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        );
+
+    color: white;
+
+    font-size: 22px;
+
+    font-weight: 800;
+
+    box-shadow:
+        0 15px 35px
+        rgba(37,99,235,0.3);
+
+    transform:
+        rotate(10deg);
+
+    animation:
+        floating 3s ease-in-out infinite;
+
+}
+
+
+@keyframes floating {
+
+    0%,
+    100% {
+
+        transform:
+            rotate(10deg)
+            translateY(0);
+
+    }
+
+    50% {
+
+        transform:
+            rotate(10deg)
+            translateY(-12px);
+
+    }
+
+}
+
+
+/* =========================================
+   DOTS
+========================================= */
+
+.floating-dot {
+
+    position: absolute;
+
+    width: 10px;
+
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: #2563eb;
+
+}
+
+
+.dot-one {
+
+    left: 35px;
+
+    top: 100px;
+
+}
+
+
+.dot-two {
+
+    right: 70px;
+
+    bottom: 80px;
+
+}
+
+
+/* =========================================
+   DECORATION LINE
+========================================= */
+
+.floating-line {
+
+    position: absolute;
+
+    width: 100px;
+
+    height: 1px;
+
+    background:
+        rgba(37,99,235,0.35);
+
+    left: 15px;
+
+    bottom: 120px;
+
+    transform: rotate(-35deg);
+
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .our-work-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+
+    }
+
+
+    .our-work-text {
+
+        text-align: center;
+
+    }
+
+
+    .our-work-text p {
+
+        margin-left: auto;
+
+        margin-right: auto;
+
+    }
+
+
+    .our-work-tags {
+
+        justify-content: center;
+
+    }
+
+
+    .our-work-visual {
+
+        min-height: 470px;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .our-work-intro {
+
+        padding: 80px 5%;
+
+    }
+
+
+    .our-work-text h2 {
+
+        font-size: 42px;
+
+    }
+
+
+    .our-work-text p {
+
+        font-size: 15px;
+
+    }
+
+
+    .visual-card {
+
+        width: 90%;
+
+    }
+
+
+    .visual-image {
+
+        height: 250px;
+
+    }
+
+
+    .circle-one {
+
+        width: 330px;
+
+        height: 330px;
+
+    }
+
+
+    .circle-two {
+
+        width: 260px;
+
+        height: 260px;
+
+    }
+
+
+    .floating-number {
+
+        right: 0;
+
+        top: 45px;
+
+        width: 60px;
+
+        height: 60px;
+
+    }
+
+}
+/* ================================
+   STL UPLOAD CARD
+================================ */
+
+.upload-card {
+
+    width: 100%;
+    max-width: 1150px;
+
+    margin: 60px auto;
+
+    padding: 45px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 50px;
+
+    align-items: center;
+
+    background: hsl(208, 72%, 90%);
+
+    border: 1px solid #d3ddf4;
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.08);
+
+}
+
+
+/* ================================
+   LEFT CONTENT
+================================ */
+
+.upload-content {
+
+    padding: 10px 20px;
+
+}
+
+
+.upload-number {
+
+    display: inline-block;
+
+    margin-bottom: 18px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: #03377f;
+
+}
+
+
+.upload-content h2 {
+
+    margin: 0 0 20px;
+
+    font-size: 42px;
+
+    line-height: 1.15;
+
+    font-weight: 800;
+
+    color: #03377f;
+
+}
+
+
+.upload-content p {
+
+    max-width: 450px;
+
+    margin-bottom: 30px;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    color: #555;
+
+}
+
+
+/* ================================
+   BUTTON
+================================ */
+
+.project-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 15px 25px;
+
+    text-decoration: none;
+
+    color: #fff;
+
+    background: #060241;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    transition: 0.3s ease;
+
+}
+
+
+.project-btn i {
+
+    transition: 0.3s ease;
+
+}
+
+
+.project-btn:hover {
+
+    background: #03377f;
+
+    transform: translateY(-3px);
+
+}
+
+
+.project-btn:hover i {
+
+    transform: translateX(5px);
+
+}
+
+
+/* ================================
+   RIGHT UPLOAD AREA
+================================ */
+
+.upload-area {
+
+    padding: 10px;
+
+}
+
+
+/* ================================
+   UPLOAD BOX
+================================ */
+
+.upload-box {
+
+    min-height: 300px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 35px;
+
+    border: 2px dashed #03377f;
+
+    border-radius: 22px;
+
+    background: #4b6e8e;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+}
+
+
+.upload-box:hover {
+
+    border-color: #060241;
+
+    background: #a8d4fa;
+
+    transform: translateY(-3px);
+
+}
+
+
+/* ================================
+   UPLOAD ICON
+================================ */
+
+.upload-box-icon {
+
+    width: 70px;
+
+    height: 70px;
+
+    margin-bottom: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background: #03377f;
+
+    color: #fff;
+
+    font-size: 28px;
+
+    box-shadow:
+        0 8px 20px rgba(3, 55, 127, 0.25);
+
+}
+
+
+.upload-box strong {
+
+    margin-bottom: 10px;
+
+    font-size: 18px;
+
+    color: #03377f;
+
+}
+
+
+.upload-box span {
+
+    margin-bottom: 10px;
+
+    font-size: 14px;
+
+    color: #555;
+
+}
+
+
+.upload-box small {
+
+    font-size: 12px;
+
+    color: #666;
+
+}
+
+
+/* ================================
+   SELECTED FILE
+================================ */
+
+.selected-file {
+
+    margin-top: 15px;
+
+    padding: 12px 15px;
+
+    text-align: center;
+
+    font-size: 13px;
+
+    color: #03377f;
+
+    background: #dff0ff;
+
+    border: 1px solid #b7d9f7;
+
+    border-radius: 10px;
+
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 768px) {
+
+    .upload-card {
+
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+        padding: 25px;
+
+        margin: 35px 15px;
+
+    }
+
+
+    .upload-content {
+
+        padding: 5px;
+
+    }
+
+
+    .upload-content h2 {
+
+        font-size: 32px;
+
+    }
+
+
+    .upload-content p {
+
+        font-size: 14px;
+
+    }
+
+
+    .upload-box {
+
+        min-height: 250px;
+
+        padding: 25px;
+
+    }
+
+}
+    </style>
+
+</head>
+
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <!-- LOGO -->
+    <div class="logo">
+        <a href="index.html">
+            <img src="photo_2026-08-08_19-51-47.jpg" alt="Fabify 3D">
+            <span>FABIFY 3D</span>
+        </a>
+    </div>
+
+
+    <!-- DESKTOP NAVIGATION -->
+    <nav class="nav">
+
+        <a href="index.html">Home</a>
+
+        <a href="about.html">About Us</a>
+
+        <a href="project.html">Products</a>
+
+        <a href="sales.html">Sales</a>
+
+        <a href="contact.html">Contact</a>
+
+    </nav>
+
+
+    <!-- MOBILE MENU BUTTON -->
+    <button class="menu-btn" onclick="toggleMenu()">
+        ☰
+    </button>
+
+
+    <!-- BUTTON -->
+    <div class="header-left">
+
+        <a href="upload.html" class="quote-btn">
+            Get a Quote →
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- MOBILE MENU -->
+
+<div class="mobile-menu" id="mobileMenu">
+
+    <a href="index.html">Home</a>
+
+    <a href="about.html">About Us</a>
+
+    <a href="project.html">Products</a>
+
+    <a href="sales.html">Sales</a>
+
+    <a href="contact.html">Contact</a>
+
+    <a href="upload.html" class="mobile-quote">
+        Get a Quote →
+    </a>
+
+</div>
+
+
+<script>
+
+function toggleMenu() {
+
+    const menu = document.getElementById("mobileMenu");
+
+    menu.classList.toggle("active");
+
+}
+
+</script>
+
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            3D Printed.<br>
+            Built for You.
+        </h1>
+
+        <p>
+            High quality 3D printing with precision
+            and creativity. From idea to reality.
+        </p>
+        </a>
+
+        <div class="hero-info">
+            ✓ Secure • Fast • Reliable
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     01 — PREVIOUS PROJECTS
+========================= -->
+
+<section class="section">
+
+    <div class="section-header">
+
+        <div>
+
+            <span class="section-number">
+                01 — PREVIOUS WORK
+            </span>
+
+            <h2 class="section-title">
+                Previous Projects
+            </h2>
+
+            <p class="section-description">
+                Explore a selection of our previous
+                professional projects and creative designs.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="gallery" id="previousProjects"></div>
+
+    <div class="add-product-container">
+<button 
+    id="addPreviousBtn"
+    class="add-product-btn" 
+    onclick="openAdminLogin('previous')"
+    style="display: none;"
+>
+    + ADD PREVIOUS PROJECT
+</button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     02 — GRADUATION PROJECTS
+========================= -->
+
+<section class="section">
+
+    <div class="section-header">
+
+        <div>
+
+            <span class="section-number">
+                02 — GRADUATION WORK
+            </span>
+
+            <h2 class="section-title">
+                Graduation Projects
+            </h2>
+
+            <p class="section-description">
+                Professional graduation projects created
+                with innovative ideas and modern technology.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="gallery" id="graduationProjects"></div>
+
+    <div class="add-product-container">
+
+    <button 
+    id="addGraduationBtn"
+    class="add-product-btn" 
+    onclick="openAdminLogin('graduation')"
+    style="display: none;"
+>
+    + ADD GRADUATION PROJECT
+</button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     03 — 3D PRINTED PRODUCTS
+========================= -->
+
+<section class="section">
+
+    <div class="section-header">
+
+        <div>
+
+            <span class="section-number">
+                03 — PRODUCTS
+            </span>
+
+            <h2 class="section-title">
+                Our 3D Printed Products
+            </h2>
+
+            <p class="section-description">
+                Discover our customized 3D printed
+                products made with high precision and quality.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="gallery" id="printedProducts"></div>
+
+    <div class="add-product-container">
+
+    <button 
+    id="addProductBtn"
+    class="add-product-btn" 
+    onclick="openAdminLogin('product')"
+    style="display: none;"
+>
+    + ADD 3D PRINTED PRODUCT
+</button>
+
+    </div>
+
+</section>
+<!-- =====================================
+     ADMIN LOGIN MODAL
+===================================== -->
+
+<div
+    class="admin-modal"
+    id="adminLoginModal"
+>
+
+    <div class="admin-login-box">
+
+        <button
+            class="close-admin"
+            onclick="closeAdminLogin()"
+        >
+            ×
+        </button>
+
+        <h2>
+            Admin Login
+        </h2>
+
+        <p>
+            Login to manage your content
+        </p>
+
+        <form onsubmit="adminLogin(event)">
+
+            <input
+                type="text"
+                id="adminUsername"
+                placeholder="Username"
+                required
+            >
+
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Password"
+                required
+            >
+
+            <button
+                type="submit"
+                class="login-btn"
+            >
+                LOGIN
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+<!-- =====================================
+     ADMIN PANEL
+===================================== -->
+
+<div
+    class="admin-modal"
+    id="adminPanel"
+>
+
+    <div class="admin-panel-box">
+
+        <button
+            class="close-admin"
+            onclick="closeAdminPanel()"
+        >
+            ×
+        </button>
+
+        <span class="section-number">
+            ADMIN PANEL
+        </span>
+
+        <h2>
+            Add New Item
+        </h2>
+
+        <p id="adminSectionName">
+            Add your new item
+        </p>
+
+
+        <form onsubmit="saveItem(event)">
+
+
+            <!-- IMAGE -->
+
+            <label>
+                Upload Image
+            </label>
+
+            <input
+                type="file"
+                id="itemImage"
+                accept="image/*"
+                onchange="previewImage(event)"
+                required
+            >
+
+            <img
+                id="imagePreview"
+                class="admin-preview"
+                src=""
+                alt="Preview"
+            >
+
+
+            <!-- TITLE -->
+
+            <label>
+                Name
+            </label>
+
+            <input
+                type="text"
+                id="itemTitle"
+                placeholder="Enter name"
+                required
+            >
+
+
+            <!-- DESCRIPTION -->
+
+            <label>
+                Description
+            </label>
+
+            <textarea
+                id="itemDescription"
+                placeholder="Enter description"
+                required
+            ></textarea>
+
+
+            <!-- PRICE -->
+
+            <label>
+                Price
+            </label>
+
+            <input
+                type="number"
+                id="itemPrice"
+                placeholder="Enter price"
+                min="0"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="save-product-btn"
+            >
+                SAVE
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================
+     IMAGE DETAILS POPUP
+===================================== -->
+
+<div class="details-modal" id="detailsModal">
+
+    <div class="details-box">
+
+        <!-- CLOSE -->
+        <button
+            class="close-details"
+            onclick="closeDetailsModal()"
+        >
+            ×
+        </button>
+
+
+        <!-- IMAGE -->
+        <div class="details-image">
+
+            <img
+                id="detailsImage"
+                src=""
+                alt="Project"
+            >
+
+        </div>
+
+
+        <!-- TEXT -->
+        <div class="details-content">
+
+            <span
+                id="detailsCategory"
+                class="details-category"
+            ></span>
+
+
+            <h2 id="detailsTitle"></h2>
+
+
+            <p id="detailsDescription"></p>
+
+
+            <div
+                id="detailsPrice"
+                class="details-price"
+            ></div>
+
+
+            <button
+                class="book-btn"
+                onclick="bookProduct()"
+            >
+                BOOK NOW
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- ================================
+     STL UPLOAD SECTION
+================================ -->
+
+<div class="upload-card">
+
+    <!-- LEFT SIDE -->
+    <div class="upload-content">
+
+        <span class="upload-number">
+            01 — 3D PRINTING
+        </span>
+
+        <h2>
+            Turn Your Idea
+            <br>
+            Into Reality
+        </h2>
+
+        <p>
+            Upload your STL file and let us transform
+            your digital design into a high-quality
+            3D printed product with precision and care.
+        </p>
+
+        <a href="upload.html" class="project-btn">
+            <span>Start Your Project</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div class="upload-area">
+
+        <label for="stl_file" class="upload-box">
+
+            <div class="upload-box-icon">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+
+            <strong>
+                Upload Your STL File
+            </strong>
+
+            <span>
+                Click here or drag & drop your file
+            </span>
+
+            <small>
+                STL only • Maximum 10 MB
+            </small>
+
+            <input
+                type="file"
+                id="stl_file"
+                name="stl_file"
+                accept=".stl"
+                hidden
+            >
+
+        </label>
+
+        <div id="fileName" class="selected-file">
+            No file selected
+        </div>
+
+    </div>
+
+</div>
+<!-- =========================================
+     OUR WORK — INTRO
+========================================= -->
+
+<section class="our-work-intro">
+
+    <div class="our-work-container">
+
+        <!-- LEFT CONTENT -->
+        <div class="our-work-text">
+
+            <span class="our-work-number">
+                01 — OUR WORK
+            </span>
+
+            <h2>
+                From Ideas
+                <br>
+                <span>To Real-World Solutions</span>
+            </h2>
+
+            <p>
+                We bring ideas to life through professional projects,
+                innovative graduation solutions, and high-quality
+                3D printed products. Our work combines creativity,
+                modern technology, engineering expertise, and
+                attention to detail to transform concepts into
+                practical and impressive results.
+            </p>
+
+            <div class="our-work-tags">
+
+                <span>Previous Projects</span>
+
+                <span>Graduation Projects</span>
+
+                <span>3D Printed Products</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT VISUAL -->
+        <div class="our-work-visual">
+
+            <div class="visual-glow"></div>
+
+            <div class="visual-circle circle-one"></div>
+
+            <div class="visual-circle circle-two"></div>
+
+
+            <div class="visual-card">
+
+                <div class="visual-top">
+
+                    <span>
+                        OUR PORTFOLIO
+                    </span>
+
+                    <span>
+                        01 / 03
+                    </span>
+
+                </div>
+
+
+                <div class="visual-image">
+
+                    <img
+                        src="photo_2026-08-08_19-51-47.jpg"
+                        alt="Our Work"
+                    >
+
+                </div>
+
+
+                <div class="visual-bottom">
+
+                    <div>
+
+                        <small>
+                            CREATIVE
+                        </small>
+
+                        <strong>
+                            Engineering
+                            <br>
+                            & 3D Solutions
+                        </strong>
+
+                    </div>
+
+                    <div class="visual-arrow">
+                        ↗
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DECORATION -->
+
+            <div class="floating-number">
+                3D
+            </div>
+
+            <div class="floating-dot dot-one"></div>
+
+            <div class="floating-dot dot-two"></div>
+
+            <div class="floating-line"></div>
+
+        </div>
+
+    </div>
+
+ 
+</section>
+
+
+<section class="company-contact">
+
+    <div class="contact-container">
+
+        <!-- Left: About -->
+        <div class="about-side">
+
+            <span class="about-label">
+                ABOUT OUR COMPANY
+            </span>
+
+            <h2>
+                Turning Ideas Into
+                <span>Real Products</span>
+            </h2>
+
+            <div class="about-line"></div>
+
+            <p>
+                We are a professional 3D printing company
+                dedicated to transforming creative ideas and
+                digital designs into high-quality real products.
+                We combine modern technology, precision, and
+                creativity to provide innovative solutions for
+                graduation projects, previous projects, and
+                customized 3D printed products.
+            </p>
+
+            <p>
+                Our goal is to deliver reliable products with
+                professional quality while helping our customers
+                turn their ideas into reality.
+            </p>
+
+            <div class="about-shape shape-one"></div>
+            <div class="about-shape shape-two"></div>
+
+        </div>
+
+
+        <!-- Right: Contact -->
+        <div class="contact-side">
+
+            <span class="contact-label">
+                GET IN TOUCH
+            </span>
+
+            <h2>Fabify 3D</h2>
+
+            <div class="contact-line"></div>
+
+
+            <!-- Email -->
+            <div class="contact-info">
+
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+
+                <div>
+                    <small>Email</small>
+                    <p>info@fabify3d.com</p>
+                </div>
+
+            </div>
+
+
+            <!-- Phone -->
+            <div class="contact-info">
+
+                <div class="contact-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+
+                <div>
+                    <small>Phone</small>
+                    <p>+20 100 000 0000</p>
+                </div>
+
+            </div>
+
+
+            <!-- Social Media -->
+            <div class="social-title">
+                Follow Us
+            </div>
+
+            <div class="social-icons">
+
+                <a href="#" class="whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+
+                <a href="#" class="facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+
+                <a href="#" class="instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+
+let currentSection = "";
+
+let previousProjects =
+    JSON.parse(
+        localStorage.getItem("previousProjects")
+    ) || [];
+
+let graduationProjects =
+    JSON.parse(
+        localStorage.getItem("graduationProjects")
+    ) || [];
+
+let printedProducts =
+    JSON.parse(
+        localStorage.getItem("printedProducts")
+    ) || [];
+
+
+/* =====================================
+   ADMIN LOGIN
+===================================== */
+
+function openAdminLogin(section) {
+
+    currentSection = section;
+
+    document.getElementById("adminLoginModal")
+        .classList.add("active");
+
+    document.body.style.overflow = "hidden";
+}
+
+
+function closeAdminLogin() {
+
+    document.getElementById("adminLoginModal")
+        .classList.remove("active");
+
+    document.body.style.overflow = "auto";
+}
+
+
+/* =====================================
+   LOGIN
+===================================== */
+
+function adminLogin(event) {
+
+    event.preventDefault();
+
+    const username =
+        document.getElementById("adminUsername").value.trim();
+
+    const password =
+        document.getElementById("adminPassword").value.trim();
+
+
+    const correctUsername = "admin";
+    const correctPassword = "12345";
+
+
+    if (
+        username === correctUsername &&
+        password === correctPassword
+    ) {
+
+        closeAdminLogin();
+
+        openAdminPanel();
+
+    } else {
+
+        alert(
+            "Incorrect username or password!"
+        );
+
+    }
+
+}
+
+
+/* =====================================
+   ADMIN PANEL
+===================================== */
+
+function openAdminPanel() {
+
+    const sectionName =
+        document.getElementById(
+            "adminSectionName"
+        );
+
+
+    if (currentSection === "previous") {
+
+        sectionName.textContent =
+            "Add a Previous Project";
+
+    }
+
+    else if (currentSection === "graduation") {
+
+        sectionName.textContent =
+            "Add a Graduation Project";
+
+    }
+
+    else if (currentSection === "product") {
+
+        sectionName.textContent =
+            "Add a 3D Printed Product";
+
+    }
+
+
+    document.getElementById("adminPanel")
+        .classList.add("active");
+
+    document.body.style.overflow = "hidden";
+}
+
+
+function closeAdminPanel() {
+
+    document.getElementById("adminPanel")
+        .classList.remove("active");
+
+    document.body.style.overflow = "auto";
+
+    clearAdminForm();
+}
+
+
+/* =====================================
+   IMAGE PREVIEW
+===================================== */
+
+function previewImage(event) {
+
+    const file =
+        event.target.files[0];
+
+    if (!file) return;
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload = function(e) {
+
+        document.getElementById(
+            "imagePreview"
+        ).src = e.target.result;
+
+    };
+
+
+    reader.readAsDataURL(file);
+}
+
+
+/* =====================================
+   SAVE ITEM
+===================================== */
+
+function saveItem(event) {
+
+    event.preventDefault();
+
+
+    const title =
+        document.getElementById(
+            "itemTitle"
+        ).value.trim();
+
+
+    const description =
+        document.getElementById(
+            "itemDescription"
+        ).value.trim();
+
+
+    const price =
+        document.getElementById(
+            "itemPrice"
+        ).value;
+
+
+    const imageInput =
+        document.getElementById(
+            "itemImage"
+        );
+
+
+    if (!imageInput.files.length) {
+
+        alert("Please select an image.");
+
+        return;
+
+    }
+
+
+    if (!title) {
+
+        alert("Please enter a name.");
+
+        return;
+
+    }
+
+
+    if (!description) {
+
+        alert("Please enter a description.");
+
+        return;
+
+    }
+
+
+    if (!price) {
+
+        alert("Please enter a price.");
+
+        return;
+
+    }
+
+
+    const file =
+        imageInput.files[0];
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload = function(e) {
+
+
+        const newItem = {
+
+            id: Date.now(),
+
+            title: title,
+
+            image: e.target.result,
+
+            description: description,
+
+            price: price
+
+        };
+
+
+        /* =========================
+           SAVE ACCORDING TO SECTION
+        ========================= */
+
+
+        if (currentSection === "previous") {
+
+            previousProjects.push(newItem);
+
+            localStorage.setItem(
+                "previousProjects",
+                JSON.stringify(previousProjects)
+            );
+
+        }
+
+
+        else if (currentSection === "graduation") {
+
+            graduationProjects.push(newItem);
+
+            localStorage.setItem(
+                "graduationProjects",
+                JSON.stringify(graduationProjects)
+            );
+
+        }
+
+
+        else if (currentSection === "product") {
+
+            printedProducts.push(newItem);
+
+            localStorage.setItem(
+                "printedProducts",
+                JSON.stringify(printedProducts)
+            );
+
+        }
+
+
+        /* UPDATE SCREEN */
+
+        displayAll();
+
+
+        alert(
+            "Saved successfully!"
+        );
+
+
+        closeAdminPanel();
+
+    };
+
+
+    reader.readAsDataURL(file);
+
+}
+
+
+/* =====================================
+   DISPLAY ALL
+===================================== */
+
+function displayAll() {
+
+    createCards(
+        previousProjects,
+        "previousProjects"
+    );
+
+
+    createCards(
+        graduationProjects,
+        "graduationProjects"
+    );
+
+
+    createCards(
+        printedProducts,
+        "printedProducts"
+    );
+
+}
+
+
+/* =====================================
+   CREATE CARDS
+===================================== */
+
+function createCards(
+    projects,
+    containerId
+) {
+
+    const container =
+        document.getElementById(
+            containerId
+        );
+
+
+    if (!container) return;
+
+
+    container.innerHTML = "";
+
+
+    projects.forEach(function(project) {
+
+
+        const card =
+            document.createElement("div");
+
+
+        card.className =
+            "project-card";
+
+
+        card.innerHTML = `
+
+            <div class="project-image">
+
+                <img
+                    src="${project.image}"
+                    alt="${project.title}"
+                    onerror="
+                        this.src='https://placehold.co/700x500/111827/ffffff?text=Project'
+                    "
+                >
+
+                <div class="image-overlay"></div>
+
+                <div class="view-text">
+                    VIEW PROJECT
+                </div>
+
+            </div>
+
+
+            <div class="project-info">
+
+                <h3>
+                    ${project.title}
+                </h3>
+
+                <span>
+                    Click to view details
+                </span>
+
+            </div>
+
+        `;
+
+
+        card.addEventListener(
+            "click",
+            function() {
+
+                openDetails(project);
+
+            }
+        );
+
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================
+   DETAILS MODAL
+===================================== */
+
+function openDetails(project) {
+
+    document.getElementById(
+        "modalImage"
+    ).src = project.image;
+
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent = project.title;
+
+
+    document.getElementById(
+        "modalDescription"
+    ).textContent =
+        project.description;
+
+
+    document.getElementById(
+        "modalPrice"
+    ).textContent =
+        project.price;
+
+
+    document.getElementById(
+        "detailsModal"
+    ).classList.add("active");
+
+
+    document.body.style.overflow =
+        "hidden";
+
+}
+
+
+function closeDetails() {
+
+    document.getElementById(
+        "detailsModal"
+    ).classList.remove("active");
+
+
+    document.body.style.overflow =
+        "auto";
+
+}
+
+
+/* =====================================
+   BOOKING
+===================================== */
+
+function openBooking() {
+
+    document.getElementById(
+        "detailsModal"
+    ).classList.remove("active");
+
+
+    document.getElementById(
+        "bookingModal"
+    ).classList.add("active");
+
+}
+
+
+function closeBooking() {
+
+    document.getElementById(
+        "bookingModal"
+    ).classList.remove("active");
+
+
+    document.body.style.overflow =
+        "auto";
+
+}
+
+
+function submitBooking(event) {
+
+    event.preventDefault();
+
+
+    alert(
+        "Thank you! Your booking request has been received."
+    );
+
+
+    closeBooking();
+
+}
+
+
+/* =====================================
+   CLEAR FORM
+===================================== */
+
+function clearAdminForm() {
+
+    document.getElementById(
+        "itemImage"
+    ).value = "";
+
+
+    document.getElementById(
+        "itemTitle"
+    ).value = "";
+
+
+    document.getElementById(
+        "itemDescription"
+    ).value = "";
+
+
+    document.getElementById(
+        "itemPrice"
+    ).value = "";
+
+
+    document.getElementById(
+        "imagePreview"
+    ).src = "";
+
+}
+
+
+/* =====================================
+   CLOSE WHEN CLICK OUTSIDE
+===================================== */
+
+window.addEventListener(
+    "click",
+    function(event) {
+
+
+        const details =
+            document.getElementById(
+                "detailsModal"
+            );
+
+
+        const booking =
+            document.getElementById(
+                "bookingModal"
+            );
+
+
+        const login =
+            document.getElementById(
+                "adminLoginModal"
+            );
+
+
+        const panel =
+            document.getElementById(
+                "adminPanel"
+            );
+
+
+        if (event.target === details) {
+
+            closeDetails();
+
+        }
+
+
+        if (event.target === booking) {
+
+            closeBooking();
+
+        }
+
+
+        if (event.target === login) {
+
+            closeAdminLogin();
+
+        }
+
+
+        if (event.target === panel) {
+
+            closeAdminPanel();
+
+        }
+
+    }
+);
+
+
+
+displayAll();
+
+
+
+/* =====================================
+   DATA
+===================================== */
+
+let productsData = {
+
+    previous: [],
+
+    graduation: [],
+
+    product: []
+
+};
+
+
+/* =====================================
+   ADD SAMPLE DATA
+===================================== */
+
+productsData.previous = [
+
+    {
+        image: "images/project1.jpg",
+        title: "Engineering Design",
+        description:
+            "A professional engineering project created with modern design and advanced technology.",
+        price: "",
+        category: "PREVIOUS PROJECT"
+    },
+
+    {
+        image: "images/project2.jpg",
+        title: "Mechanical Project",
+        description:
+            "Creative mechanical design developed with precision and professional engineering methods.",
+        price: "",
+        category: "PREVIOUS PROJECT"
+    },
+
+    {
+        image: "images/project3.jpg",
+        title: "3D Engineering Model",
+        description:
+            "A detailed 3D engineering model designed and produced with high accuracy.",
+        price: "",
+        category: "PREVIOUS PROJECT"
+    }
+
+];
+
+
+productsData.graduation = [
+
+    {
+        image: "images/graduation1.jpg",
+        title: "Smart Graduation Project",
+        description:
+            "An innovative graduation project developed using modern technologies and professional design.",
+        price: "",
+        category: "GRADUATION PROJECT"
+    },
+
+    {
+        image: "images/graduation2.jpg",
+        title: "Hospital Management System",
+        description:
+            "A modern graduation project designed to manage hospitals, patients and appointments.",
+        price: "",
+        category: "GRADUATION PROJECT"
+    },
+
+    {
+        image: "images/graduation3.jpg",
+        title: "Engineering System",
+        description:
+            "A complete engineering system developed with modern technologies.",
+        price: "",
+        category: "GRADUATION PROJECT"
+    }
+
+];
+
+
+productsData.product = [
+
+    {
+        image: "images/product1.jpg",
+        title: "3D Printed Model",
+        description:
+            "High-quality customized 3D printed product made with precision and professional finishing.",
+        price: "$50",
+        category: "3D PRINTED PRODUCT"
+    },
+
+    {
+        image: "images/product2.jpg",
+        title: "Custom 3D Product",
+        description:
+            "A customized 3D printed product designed according to customer requirements.",
+        price: "$75",
+        category: "3D PRINTED PRODUCT"
+    },
+
+    {
+        image: "images/product3.jpg",
+        title: "Creative 3D Design",
+        description:
+            "Creative 3D printed design produced using high-quality materials.",
+        price: "$100",
+        category: "3D PRINTED PRODUCT"
+    }
+
+];
+
+
+/* =====================================
+   DISPLAY GALLERY
+===================================== */
+
+function displayGallery(
+    containerId,
+    data
+) {
+
+    const container =
+        document.getElementById(containerId);
+
+    if (!container) return;
+
+
+    container.innerHTML = "";
+
+
+    data.forEach((item, index) => {
+
+        const card =
+            document.createElement("div");
+
+        card.className =
+            "gallery-card";
+
+
+        card.innerHTML = `
+
+            <img
+                src="${item.image}"
+                alt="${item.title}"
+                class="gallery-card-image"
+            >
+
+            <div class="gallery-card-info">
+
+                <h3>
+                    ${item.title}
+                </h3>
+
+                <span>
+                    ${item.category}
+                </span>
+
+            </div>
+
+        `;
+
+
+        card.onclick = function() {
+
+            openDetailsModal(
+                item
+            );
+
+        };
+
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================
+   LOAD ALL GALLERIES
+===================================== */
+
+function loadGalleries() {
+
+    displayGallery(
+        "previousProjects",
+        productsData.previous
+    );
+
+
+    displayGallery(
+        "graduationProjects",
+        productsData.graduation
+    );
+
+
+    displayGallery(
+        "printedProducts",
+        productsData.product
+    );
+
+}
+
+
+loadGalleries();
+
+
+/* =====================================
+   OPEN DETAILS MODAL
+===================================== */
+
+let selectedProduct = null;
+
+
+function openDetailsModal(item) {
+
+    selectedProduct = item;
+
+
+    document.getElementById(
+        "detailsImage"
+    ).src = item.image;
+
+
+    document.getElementById(
+        "detailsTitle"
+    ).textContent = item.title;
+
+
+    document.getElementById(
+        "detailsDescription"
+    ).textContent =
+        item.description;
+
+
+    document.getElementById(
+        "detailsCategory"
+    ).textContent =
+        item.category;
+
+
+    const price =
+        document.getElementById(
+            "detailsPrice"
+        );
+
+
+    if (
+        item.price &&
+        item.price !== ""
+    ) {
+
+        price.style.display = "block";
+
+        price.textContent =
+            item.price;
+
+    } else {
+
+        price.style.display = "none";
+
+    }
+
+
+    document.getElementById(
+        "detailsModal"
+    ).classList.add("active");
+
+
+    document.body.style.overflow =
+        "hidden";
+
+}
+
+
+/* =====================================
+   CLOSE DETAILS MODAL
+===================================== */
+
+function closeDetailsModal() {
+
+    document.getElementById(
+        "detailsModal"
+    ).classList.remove("active");
+
+
+    document.body.style.overflow =
+        "";
+
+}
+
+
+/* =====================================
+   CLOSE WHEN CLICK OUTSIDE
+===================================== */
+
+document.getElementById(
+    "detailsModal"
+).addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target === this
+        ) {
+
+            closeDetailsModal();
+
+        }
+
+    }
+);
+
+
+/* =====================================
+   ESC KEY
+===================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            closeDetailsModal();
+
+        }
+
+    }
+);
+
+
+/* =====================================
+   BOOK PRODUCT
+===================================== */
+
+function bookProduct() {
+
+    if (!selectedProduct)
+        return;
+
+
+    alert(
+        "Booking request for: " +
+        selectedProduct.title
+    );
+
+}
+
+
+/* =====================================
+   IMAGE PREVIEW
+===================================== */
+
+function previewImage(event) {
+
+    const file =
+        event.target.files[0];
+
+    if (!file)
+        return;
+
+
+    const preview =
+        document.getElementById(
+            "imagePreview"
+        );
+
+
+    preview.src =
+        URL.createObjectURL(file);
+
+
+    preview.style.display =
+        "block";
+
+}
+
+/* =====================================
+   CLICK ON IMAGE / CARD
+   OPEN DETAILS BOX
+===================================== */
+
+let  = null;
+
+function openDetailsModal(item) {
+
+    selectedProduct = item;
+
+    /* IMAGE */
+    const image =
+        document.getElementById("detailsImage");
+
+    if (image) {
+        image.src = item.image;
+        image.alt = item.title;
+    }
+
+
+    /* TITLE */
+    const title =
+        document.getElementById("detailsTitle");
+
+    if (title) {
+        title.textContent = item.title;
+    }
+
+
+    /* DESCRIPTION */
+    const description =
+        document.getElementById("detailsDescription");
+
+    if (description) {
+        description.textContent =
+            item.description;
+    }
+
+
+    /* CATEGORY */
+    const category =
+        document.getElementById("detailsCategory");
+
+    if (category) {
+        category.textContent =
+            item.category;
+    }
+
+
+    /* PRICE */
+    const price =
+        document.getElementById("detailsPrice");
+
+    if (price) {
+
+        if (item.price && item.price !== "") {
+
+            price.textContent =
+                item.price;
+
+            price.style.display =
+                "block";
+
+        } else {
+
+            price.style.display =
+                "none";
+        }
+    }
+
+
+    /* OPEN BOX */
+
+    const modal =
+        document.getElementById("detailsModal");
+
+    if (modal) {
+
+        modal.classList.add("active");
+
+        document.body.style.overflow =
+            "hidden";
+    }
+}
+
+
+/* =====================================
+   CLOSE DETAILS BOX
+===================================== */
+
+function closeDetailsModal() {
+
+    const modal =
+        document.getElementById("detailsModal");
+
+    if (modal) {
+
+        modal.classList.remove("active");
+
+        document.body.style.overflow =
+            "";
+    }
+}
+
+
+/* =====================================
+   CLICK OUTSIDE BOX
+===================================== */
+
+const detailsModal =
+    document.getElementById("detailsModal");
+
+if (detailsModal) {
+
+    detailsModal.addEventListener(
+        "click",
+        function(event) {
+
+            if (event.target === detailsModal) {
+
+                closeDetailsModal();
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =====================================
+   CLOSE WITH ESC
+===================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Escape") {
+
+            closeDetailsModal();
+
+        }
+
+    }
+);
+
+
+/* =====================================
+   BOOK BUTTON
+===================================== */
+
+function bookProduct() {
+
+    if (!selectedProduct) {
+        return;
+    }
+
+    alert(
+        "Booking request for: " +
+        selectedProduct.title
+    );
+
+}
+
+card.onclick = function() {
+
+    openDetailsModal(item);
+
+};
+
+
+/* =====================================
+   ADMIN PERMISSION
+===================================== */
+
+let isAdmin =
+    sessionStorage.getItem("isAdmin") === "true";
+
+
+/* =====================================
+   CHECK ADMIN PERMISSION
+===================================== */
+
+function checkAdminPermission() {
+
+    const adminButton =
+        document.getElementById("adminButton");
+
+    if (!adminButton) return;
+
+
+    if (isAdmin === true) {
+
+        adminButton.style.display = "flex";
+
+    } else {
+
+        adminButton.style.display = "none";
+
+    }
+
+}
+
+
+/* =====================================
+   OPEN ADMIN LOGIN
+===================================== */
+
+function openAdminLogin(section) {
+
+    currentSection = section;
+
+    document
+        .getElementById("adminLoginModal")
+        .classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+/* =====================================
+   CLOSE ADMIN LOGIN
+===================================== */
+
+function closeAdminLogin() {
+
+    document
+        .getElementById("adminLoginModal")
+        .classList.remove("active");
+
+    document.body.style.overflow = "auto";
+
+}
+
+
+/* =====================================
+   ADMIN LOGIN
+===================================== */
+
+function adminLogin(event) {
+
+    event.preventDefault();
+
+
+    const username =
+        document
+            .getElementById("adminUsername")
+            .value
+            .trim();
+
+
+    const password =
+        document
+            .getElementById("adminPassword")
+            .value
+            .trim();
+
+
+    /* ADMIN ACCOUNT */
+
+    const correctUsername = "admin";
+
+    const correctPassword = "12345";
+
+
+    /* CHECK LOGIN */
+
+    if (
+        username === correctUsername &&
+        password === correctPassword
+    ) {
+
+        /* GIVE ADMIN PERMISSION */
+
+        isAdmin = true;
+
+
+        /* SAVE LOGIN */
+
+        sessionStorage.setItem(
+            "isAdmin",
+            "true"
+        );
+
+
+        /* SHOW ADMIN BUTTON */
+
+        checkAdminPermission();
+
+
+        /* CLOSE LOGIN */
+
+        closeAdminLogin();
+
+
+        /* OPEN ADMIN PANEL */
+
+        openAdminPanel();
+
+
+    } else {
+
+        alert(
+            "Incorrect username or password!"
+        );
+
+    }
+
+}
+
+
+/* =====================================
+   ADMIN LOGOUT
+===================================== */
+
+function adminLogout() {
+
+    isAdmin = false;
+
+
+    sessionStorage.removeItem(
+        "isAdmin"
+    );
+
+
+    /* HIDE ADMIN BUTTON */
+
+    checkAdminPermission();
+
+
+    alert(
+        "Admin logged out successfully!"
+    );
+
+}
+
+
+/* =====================================
+   PROTECT ADMIN PANEL
+===================================== */
+
+function openAdminPanel() {
+
+    /* CHECK PERMISSION */
+
+    if (!isAdmin) {
+
+        alert(
+            "You do not have permission to access the Admin Panel."
+        );
+
+        return;
+
+    }
+
+
+    const sectionName =
+        document.getElementById(
+            "adminSectionName"
+        );
+
+
+    if (currentSection === "previous") {
+
+        sectionName.textContent =
+            "Add a Previous Project";
+
+    }
+
+    else if (
+        currentSection === "graduation"
+    ) {
+
+        sectionName.textContent =
+            "Add a Graduation Project";
+
+    }
+
+    else if (
+        currentSection === "product"
+    ) {
+
+        sectionName.textContent =
+            "Add a 3D Printed Product";
+
+    }
+
+
+    document
+        .getElementById("adminPanel")
+        .classList.add("active");
+
+
+    document.body.style.overflow =
+        "hidden";
+
+}
+
+
+/* =====================================
+   PAGE LOAD
+===================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        checkAdminPermission();
+
+    }
+);
+
+
+/* =====================================
+   ADMIN PERMISSION
+===================================== */
+
+let Admin = false;
+
+
+/* =====================================
+   SHOW / HIDE ADMIN BUTTONS
+===================================== */
+
+function updateAdminButtons() {
+
+    const previousBtn =
+        document.getElementById("addPreviousBtn");
+
+    const graduationBtn =
+        document.getElementById("addGraduationBtn");
+
+    const productBtn =
+        document.getElementById("addProductBtn");
+
+
+    if (isAdmin) {
+
+        if (previousBtn)
+            previousBtn.style.display = "flex";
+
+        if (graduationBtn)
+            graduationBtn.style.display = "flex";
+
+        if (productBtn)
+            productBtn.style.display = "flex";
+
+    } else {
+
+        if (previousBtn)
+            previousBtn.style.display = "none";
+
+        if (graduationBtn)
+            graduationBtn.style.display = "none";
+
+        if (productBtn)
+            productBtn.style.display = "none";
+    }
+}
+</script>
+
+</body>
+
+</html>
+
+
+
+
+
+
